@@ -1,0 +1,78 @@
+<div class="finops-practice recipe-scenarios">
+  <div class="practice-nav" role="group" aria-label="FinOps 实践场景" data-en-aria-label="FinOps practice scenarios">
+    <button class="practice-choice" type="button" data-ops-choice="anomaly" aria-controls="scenario-anomaly" aria-pressed="true">
+      <span class="practice-index">01</span>
+      <span><strong data-en-text="Cost anomalies">账单异常</strong><small data-en-text="Trace spending increases">找出费用增长来源</small></span>
+    </button>
+    <button class="practice-choice" type="button" data-ops-choice="ecs" aria-controls="scenario-ecs" aria-pressed="false">
+      <span class="practice-index">02</span>
+      <span><strong data-en-text="ECS optimization">ECS 优化</strong><small data-en-text="Compare cost and utilization">对照费用和利用率</small></span>
+    </button>
+    <button class="practice-choice" type="button" data-ops-choice="report" aria-controls="scenario-report" aria-pressed="false">
+      <span class="practice-index">03</span>
+      <span><strong data-en-text="Visual cost report">可视化报告</strong><small data-en-text="Create a standalone HTML report">生成独立 HTML 报告</small></span>
+    </button>
+  </div>
+  <div class="practice-details">
+    <article class="practice-panel" id="scenario-anomaly" data-ops-panel="anomaly">
+      <h3 data-en-text="Cost Anomaly Detection">账单突变与异常分析</h3>
+      <p class="practice-description" data-en-text="Compare monthly charges, then drill into the resources behind the biggest increases.">按月比较费用，先找出增长最多的云服务，再下钻到相关资源。</p>
+      <section class="practice-prompt">
+        <div class="prompt-header">
+          <h4 data-en-text="Example prompt">示例提示词</h4>
+          <div class="prompt-actions">
+            <span class="copy-receipt" role="status" hidden data-en-text="Copied. Paste into CodeArts Agent.">已复制，可粘贴到 CodeArts 码道</span>
+            <span class="copy-fallback" role="status" hidden data-en-text="Text selected. Copy it to the clipboard.">提示词已选中，可手动复制</span>
+            <button type="button" class="copy-prompt" data-copy-prompt aria-label="复制提示词" data-en-aria-label="Copy prompt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="8" y="7" width="12" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h2"/></svg><span data-en-text="Copy">复制</span></button>
+          </div>
+        </div>
+        <pre class="prompt-text" data-en-text="Use the /huawei-cloud-billing-scout skill to analyze the finalized August–October 2026 bills for the configured Huawei Cloud account. Use read-only queries and compare amounts due on an original-cost basis.
+
+Compare monthly costs by service and show month-over-month changes in value and percent. Rank services by their contribution to the increase, then drill into costly resources for those services. Show trends, anomalies, evidence, and data gaps in a table.">使用 /huawei-cloud-billing-scout 技能，只读分析当前已配置华为云账号 2026 年 8–10 月已出账数据，统一使用原始成本的应付金额。
+
+按月和云服务比较费用，输出环比变化额及变化率。先找出增长贡献最大的服务，再下钻到该服务的高成本资源。用表格给出趋势、异常和证据，标明数据缺口。</pre>
+      </section>
+      <div class="practice-outcome"><strong data-en-text="What you'll see">你会看到</strong><span data-en-text="Monthly cost trends, month-over-month changes, and the services and resources behind the increase.">月度费用趋势、环比变化、增长最多的服务与相关资源。</span></div>
+    </article>
+    <article class="practice-panel" id="scenario-ecs" data-ops-panel="ecs" hidden>
+      <h3 data-en-text="ECS Cost Optimization">ECS 资源成本优化</h3>
+      <p class="practice-description" data-en-text="Combine charges, instance specs, and utilization to shortlist instances worth reviewing.">把费用、实例规格和利用率放在一起，筛出值得进一步核查的实例。</p>
+      <section class="practice-prompt">
+        <div class="prompt-header">
+          <h4 data-en-text="Example prompt">示例提示词</h4>
+          <div class="prompt-actions">
+            <span class="copy-receipt" role="status" hidden data-en-text="Copied. Paste into CodeArts Agent.">已复制，可粘贴到 CodeArts 码道</span>
+            <span class="copy-fallback" role="status" hidden data-en-text="Text selected. Copy it to the clipboard.">提示词已选中，可手动复制</span>
+            <button type="button" class="copy-prompt" data-copy-prompt aria-label="复制提示词" data-en-aria-label="Copy prompt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="8" y="7" width="12" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h2"/></svg><span data-en-text="Copy">复制</span></button>
+          </div>
+        </div>
+        <pre class="prompt-text" data-en-text="Analyze ECS for the configured Huawei Cloud account using read-only queries. Use /huawei-cloud-billing-scout for amounts due by instance in the latest finalized billing month. Use KooCLI separately for ECS specs, billing modes, and the last 30 days of Cloud Eye CPU and available memory metrics.
+
+List costly instances with sustained low usage or signs of idleness, and state the metrics and gaps. Recommend resizing, stopping, or changing billing mode. Estimate monthly savings when billing evidence supports it, and state your assumptions.">只读分析当前已配置华为云账号的 ECS。用 /huawei-cloud-billing-scout 查询最近已出账月的实例应付费用，另用 KooCLI 查询 ECS 规格、计费方式和 Cloud Eye 最近 30 天的 CPU、内存指标（若可用）。
+
+列出高成本且长期低负载或疑似闲置的实例，注明指标和缺口。建议降配、关机或调整计费方式。有可核实的计费依据时估算月节省额，并写明假设。</pre>
+      </section>
+      <div class="practice-outcome"><strong data-en-text="What you'll see">你会看到</strong><span data-en-text="An ECS shortlist with utilization evidence, recommended actions, and supported monthly savings estimates.">ECS 候选清单、利用率依据、建议动作和有依据的预计月节省。</span></div>
+    </article>
+    <article class="practice-panel" id="scenario-report" data-ops-panel="report" hidden>
+      <h3 data-en-text="Cloud Cost Executive Report">云成本可视化报告</h3>
+      <p class="practice-description" data-en-text="Bring spending trends, anomalies, and next steps together in a shareable cost report.">将账单趋势、异常和下一步行动放进一份可分享的成本报告。</p>
+      <section class="practice-prompt">
+        <div class="prompt-header">
+          <h4 data-en-text="Example prompt">示例提示词</h4>
+          <div class="prompt-actions">
+            <span class="copy-receipt" role="status" hidden data-en-text="Copied. Paste into CodeArts Agent.">已复制，可粘贴到 CodeArts 码道</span>
+            <span class="copy-fallback" role="status" hidden data-en-text="Text selected. Copy it to the clipboard.">提示词已选中，可手动复制</span>
+            <button type="button" class="copy-prompt" data-copy-prompt aria-label="复制提示词" data-en-aria-label="Copy prompt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="8" y="7" width="12" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h2"/></svg><span data-en-text="Copy">复制</span></button>
+          </div>
+        </div>
+        <pre class="prompt-text" data-en-text="Use /huawei-cloud-billing-scout to read the configured Huawei Cloud account's October 2026 bill. Use amounts due on an original-cost basis, and show trends from August to October. Reuse verified results with the same scope and basis.
+
+Create a single-file HTML dashboard that works offline. Include spend KPIs, a service cost breakdown, monthly trends, anomalies, top-cost resources, optimization recommendations, and next month's actions. Use line, donut, and bar charts plus tables. Flag missing data and open the report in a browser.">使用 /huawei-cloud-billing-scout 技能，只读查询当前已配置华为云账号的 2026 年 10 月账单，统一使用原始成本的应付金额，以 8–10 月数据展示趋势。可复用同口径的已核实结果。
+
+生成可离线打开的单文件 HTML Dashboard，包含消费 KPI、服务费用分布、月度趋势、异常分析、高成本资源排行、优化建议和下月行动计划。用折线图、环形图、柱状图和数据表展示。标明数据缺口，生成后直接在浏览器打开。</pre>
+      </section>
+      <div class="practice-outcome"><strong data-en-text="What you'll see">你会看到</strong><span data-en-text="A standalone HTML cost dashboard that opens offline.">一份可离线打开的 HTML 成本 Dashboard。</span></div>
+    </article>
+  </div>
+</div>
