@@ -86,11 +86,17 @@ def body(slide):
   # The agent owns these local HTML fragments. Keep input strings out of executable code.
   fragment=slide['fragment']
   if not re.fullmatch(r'content/[A-Za-z0-9_-]+\.html',fragment):raise ValueError('Custom fragment must be content/name.html')
-  return (ROOT/fragment).read_text(encoding='utf-8')
+  fragment_html=(ROOT/fragment).read_text(encoding='utf-8')
+  if '{{PROMPT:' in fragment_html:
+   prompts=json.loads((ROOT/'content/finops-prompts.json').read_text(encoding='utf-8'))
+   fragment_html=re.sub(r'\{\{PROMPT:([a-z-]+)\}\}',lambda match:tag('span',prompts[match[1]]),fragment_html)
+  return fragment_html
  raise ValueError('Unknown slide type: '+kind)
 
 if not re.fullmatch(r'[a-z][a-z0-9-]{2,62}',D['id']):raise ValueError('id must be a unique lowercase project slug, 3–63 characters')
 if not D.get('slides'):raise ValueError('At least one slide is required')
+theme=D.get('theme')
+if theme not in (None,'APAC2026'):raise ValueError(f'Unknown deck theme: {theme}')
 
 # Persist generated identities so a page remains the same after rename, reorder or insertion.
 assigned_ids=False
@@ -118,14 +124,17 @@ for i,s in enumerate(D['slides']):
  brand_text=tag('span',brand)
  header=f'<header class="slide-header"><img class="brand" src="assets/huawei-logo.png" alt="HUAWEI">{brand_text}</header>'
  if s['type']=='cover':
-  backgrounds={'原山景':'assets/mountains.jpg','云山':'assets/yunshan.png','金沙':'assets/jinsha.png'}
-  background=s.get('background','原山景')
-  if background not in backgrounds:raise ValueError('Unknown cover background: '+background)
-  image=backgrounds[background]
+  landscape=''
+  if theme is None:
+   backgrounds={'原山景':'assets/mountains.jpg','云山':'assets/yunshan.png','金沙':'assets/jinsha.png'}
+   background=s.get('background','原山景')
+   if background not in backgrounds:raise ValueError('Unknown cover background: '+background)
+   image=backgrounds[background]
+   landscape=f'<div class="cover-landscape" style="background-image:linear-gradient(180deg,#f7f9fc 0%,#f7f9fcbd 18%,#f7f9fc00 43%),url(&quot;{image}&quot;)"></div>'
   eyebrow=tag('span',s.get('eyebrow','PRODUCT BRIEFING'))
   subtitle=tag('p',s.get('subtitle',''),' class="cover-subtitle"')
   tagline=tag('p',s.get('tagline','HUAWEI CLOUD'),' class="cover-english"')
-  content=header+f'<div class="cover-landscape" style="background-image:linear-gradient(180deg,#f7f9fc 0%,#f7f9fcbd 18%,#f7f9fc00 43%),url(&quot;{image}&quot;)"></div><div class="cover-copy"><div class="eyebrow"><span class="red-rule"></span>{eyebrow}</div>{tag("h1",title)}{subtitle}<div class="cover-line"></div>{tagline}</div><div class="cover-bottom"><span>PRODUCT BRIEFING</span>{brand_text}</div>'
+  content=header+landscape+f'<div class="cover-copy"><div class="eyebrow"><span class="red-rule"></span>{eyebrow}</div>{tag("h1",title)}{subtitle}<div class="cover-line"></div>{tagline}</div><div class="cover-bottom"><span>PRODUCT BRIEFING</span>{brand_text}</div>'
   cls='cover'
  elif s['type']=='closing':
   thanks=s.get('thanks',{'zh':'','en':'Thank You'})
@@ -166,7 +175,8 @@ for i,s in enumerate(D['slides']):
  aria_en=english_data('en-aria-label',title,prefix=f'Slide {i+1}: ')
  slides.append(f'<section class="slide {cls}{" active" if i==0 else ""}" data-slide-id="{s["id"]}" data-title="{title_zh}"{title_en} data-section="{section_zh}"{section_en} aria-label="第 {i+1} 页：{title_zh}"{aria_en}>{content}</section>')
 
-shell=(ROOT/'content/shell.html').read_text(encoding='utf-8').replace('{{TITLE}}',text(D['title'])).replace('{{SLIDES}}','\n'.join(slides))
+theme_stylesheet='<link rel="stylesheet" href="css/apac2026.css">' if theme=='APAC2026' else ''
+shell=(ROOT/'content/shell.html').read_text(encoding='utf-8').replace('{{TITLE}}',text(D['title'])).replace('{{THEME_STYLESHEET}}',theme_stylesheet).replace('{{SLIDES}}','\n'.join(slides))
 config={'id':D['id'],'chapters':chapters}
 if not bilingual:config['bilingual']=False
 if bilingual and isinstance(D['title'],dict):config['titleEn']=D['title']['en']

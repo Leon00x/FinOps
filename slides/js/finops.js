@@ -44,71 +44,35 @@
     button.addEventListener('click', () => void copyPrompt(button));
   }
 
-  const recording = deck.querySelector('[data-recording-src]');
-  const slide = recording.closest('.slide');
-  const placeholder = recording.querySelector('.recording-placeholder');
-  const video = recording.querySelector('video');
-  const chapters = Array.from(recording.querySelectorAll('[data-recording-chapter]'));
-  const cues = Array.from(recording.querySelectorAll('[data-recording-cue]'));
-  const timestamps = chapters.map(chapter => {
-    const value = chapter.dataset.recordingTime.trim();
-    return value ? Number(value) : NaN;
+  const results = deck.querySelector('.results-layout');
+  if (!results) return;
+
+  const panels = Array.from(results.querySelectorAll('.results-panel'));
+  const slide = results.closest('.slide');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function stopResultsAnimation() {
+    panels.forEach(panel => panel.classList.remove('is-playing'));
+  }
+
+  results.addEventListener('click', event => {
+    if (!event.target.closest('[data-ops-choice]')) return;
+    const panel = panels.find(panel => !panel.hidden);
+    stopResultsAnimation();
+    if (!panel || reducedMotion.matches) return;
+    // Commit the reset so clicking the selected scene can replay it.
+    void panel.offsetWidth;
+    panel.classList.add('is-playing');
   });
-  let activeChapter = 0;
 
-  function selectChapter(index) {
-    if (index === activeChapter) return;
-    activeChapter = index;
-    for (const [position, chapter] of chapters.entries()) {
-      chapter.setAttribute('aria-pressed', String(position === index));
-      cues[position].hidden = position !== index;
-    }
-  }
-
-  function syncChapters() {
-    const index = timestamps.findLastIndex(time => time >= 0 && time <= video.currentTime);
-    selectChapter(Math.max(0, index));
-  }
-
-  for (const [index, chapter] of chapters.entries()) {
-    chapter.addEventListener('click', () => {
-      if (video.hidden) selectChapter(index);
-      else if (timestamps[index] >= 0 && timestamps[index] < video.duration) {
-        video.currentTime = timestamps[index];
-        syncChapters();
-      }
-    });
-  }
-
-  if (!recording.dataset.recordingSrc) return;
-
-  function pauseWhenAway() {
-    if (!slide.classList.contains('active') || document.hidden) video.pause();
-  }
-
-  video.addEventListener('loadedmetadata', () => {
-    chapters.forEach((chapter, index) => {
-      chapter.disabled = !(timestamps[index] >= 0 && timestamps[index] < video.duration);
-    });
-    placeholder.hidden = true;
-    video.hidden = false;
-    syncChapters();
-  });
-  video.addEventListener('error', () => {
-    video.hidden = true;
-    placeholder.hidden = false;
-    chapters.forEach(chapter => { chapter.disabled = false; });
-  });
-  video.addEventListener('keydown', event => {
-    if ([' ', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(event.key)) {
-      event.stopPropagation();
+  results.addEventListener('animationend', event => {
+    if (event.animationName === 'finops-result-reveal') {
+      event.target.closest('.results-panel').classList.remove('is-playing');
     }
   });
-  video.addEventListener('timeupdate', syncChapters);
-  video.addEventListener('seeked', syncChapters);
-  document.addEventListener('deckpagechange', pauseWhenAway);
-  document.addEventListener('visibilitychange', pauseWhenAway);
-  window.addEventListener('beforeprint', () => video.pause());
-  if (recording.dataset.recordingPoster) video.poster = recording.dataset.recordingPoster;
-  video.src = recording.dataset.recordingSrc;
+
+  document.addEventListener('deckpagechange', () => {
+    if (!slide.classList.contains('active')) stopResultsAnimation();
+  });
+  reducedMotion.addEventListener('change', stopResultsAnimation);
 })();

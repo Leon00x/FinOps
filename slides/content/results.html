@@ -1,0 +1,34 @@
+<div class="results-layout recipe-scenarios">
+  <div class="results-tabs" role="group" aria-label="实践效果场景" data-en-aria-label="Practice result scenarios">
+    <button type="button" data-ops-choice="anomaly" aria-controls="result-anomaly" aria-pressed="true">
+      <strong data-en-text="Cost anomalies">账单异常</strong>
+    </button>
+    <button type="button" data-ops-choice="ecs" aria-controls="result-ecs" aria-pressed="false">
+      <strong data-en-text="ECS optimization">ECS 优化</strong>
+    </button>
+    <button type="button" data-ops-choice="report" aria-controls="result-report" aria-pressed="false">
+      <strong data-en-text="Visual cost report">可视化报告</strong>
+    </button>
+  </div>
+  <article class="results-panel" id="result-anomaly" data-ops-panel="anomaly">
+    <div class="results-prompt">
+      <strong data-en-text="Prompt">提示词</strong>
+      <div class="results-prompt-text">{{PROMPT:anomaly}}</div>
+    </div>
+    <img class="results-image" src="assets/finops-result-anomaly.png" width="1502" height="1142" alt="账单异常分析结果，包含账单趋势、费用异常、核对证据及数据缺口" data-en-alt="Cost anomaly results showing trends, anomalies, reconciliation evidence, and data gaps">
+  </article>
+  <article class="results-panel" id="result-ecs" data-ops-panel="ecs" hidden>
+    <div class="results-prompt">
+      <strong data-en-text="Prompt">提示词</strong>
+      <div class="results-prompt-text">{{PROMPT:ecs}}</div>
+    </div>
+    <img class="results-image" src="assets/finops-result-ecs.png" width="2052" height="1248" alt="ECS 成本优化结果，包含实例状态、优化建议及监控数据缺口" data-en-alt="ECS optimization results showing instance status, recommendations, and monitoring gaps">
+  </article>
+  <article class="results-panel" id="result-report" data-ops-panel="report" hidden>
+    <div class="results-prompt">
+      <strong data-en-text="Prompt">提示词</strong>
+      <div class="results-prompt-text">{{PROMPT:report}}</div>
+    </div>
+    <img class="results-image" src="assets/finops-result-report.png" width="3406" height="2002" alt="生成的华为云 FinOps 报告，展示消费指标、月度趋势和服务费用分布" data-en-alt="Generated Huawei Cloud FinOps dashboard showing spend KPIs, monthly trends, and service cost breakdown">
+  </article>
+</div>

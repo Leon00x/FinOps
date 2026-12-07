@@ -1,5 +1,6 @@
 {
   "id": "huawei-cloud-finops-codearts",
+  "theme": "APAC2026",
   "title": {
     "zh": "用 CodeArts 码道做华为云 FinOps",
     "en": "Huawei Cloud FinOps with CodeArts Agent"
@@ -32,12 +33,12 @@
     },
     {
       "label": {
-        "zh": "录屏回放",
-        "en": "Demo Replay"
+        "zh": "实践效果",
+        "en": "Practice Results"
       },
       "section": {
-        "zh": "录屏回放",
-        "en": "Demo Replay"
+        "zh": "实践效果",
+        "en": "Practice Results"
       }
     }
   ],
@@ -93,15 +94,15 @@
       "id": "recording",
       "type": "custom",
       "section": {
-        "zh": "录屏回放",
-        "en": "Demo Replay"
+        "zh": "实践效果",
+        "en": "Practice Results"
       },
       "title": {
-        "zh": "Demo 录屏",
-        "en": "Demo Replay"
+        "zh": "实践效果",
+        "en": "Practice Results"
       },
       "eyebrow": "",
-      "fragment": "content/recording.html"
+      "fragment": "content/results.html"
     }
   ]
 }
