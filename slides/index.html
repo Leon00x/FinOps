@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>用 CodeArts 码道做华为云 FinOps</title>
+<link rel="icon" href="assets/huawei-logo.png">
+<link rel="stylesheet" href="css/styles.css"><link rel="stylesheet" href="css/components.css"><link rel="stylesheet" href="css/english.css">
+<script defer src="js/config.js"></script><script defer src="js/navigation.js"></script><script defer src="js/app.js"></script><script defer src="js/translations.js"></script><script defer src="js/language.js"></script><script defer src="js/scenes.js"></script>
+<link rel="stylesheet" href="css/finops.css">
+<link rel="stylesheet" href="css/apac2026.css">
+<script defer src="js/scenario-switcher.js"></script><script defer src="js/finops.js"></script>
+</head><body><main id="viewport" aria-label="用 CodeArts 码道做华为云 FinOps"><div id="deck"><section class="slide cover active" data-slide-id="cover" data-title="用 CodeArts 码道
+做华为云 FinOps" data-title-en="Huawei Cloud FinOps
+with CodeArts Agent" data-section="开场" data-section-en="Opening" aria-label="第 1 页：用 CodeArts 码道
+做华为云 FinOps" data-en-aria-label="Slide 1: Huawei Cloud FinOps
+with CodeArts Agent"><header class="slide-header"><img class="brand" src="assets/huawei-logo.png" alt="HUAWEI"><span>HUAWEI CLOUD</span></header><div class="cover-copy"><div class="eyebrow"><span class="red-rule"></span><span>HUAWEI CLOUD · LIVE DEMO</span></div><h1 data-en-text="Huawei Cloud FinOps
+with CodeArts Agent">用 CodeArts 码道
+做华为云 FinOps</h1><p class="cover-subtitle" data-en-text="Query bills, investigate cost anomalies, and find savings opportunities in natural language.">用自然语言查账单、定位费用异常、获取优化建议</p><div class="cover-line"></div><p class="cover-english"></p></div><div class="cover-bottom"><span>PRODUCT BRIEFING</span><span>HUAWEI CLOUD</span></div></section>
+<section class="slide kit-slide" data-slide-id="overview" data-title="Live Demo 说明" data-title-en="Live Demo Overview" data-section="Live Demo 说明" data-section-en="Live Demo Overview" aria-label="第 2 页：Live Demo 说明" data-en-aria-label="Slide 2: Live Demo Overview"><header class="slide-header"><img class="brand" src="assets/huawei-logo.png" alt="HUAWEI"><span>HUAWEI CLOUD</span></header><div class="heading"><div class="eyebrow"></div><h2 data-en-text="Live Demo Overview">Live Demo 说明</h2><p></p></div><div class="kit-body"><div class="finops-overview">
+  <div class="finops-flow" role="group" aria-label="华为云 FinOps 数据查询架构" data-en-aria-label="Huawei Cloud FinOps query architecture">
+    <div class="flow-node flow-task" data-flow-stage="tasks">
+      <strong data-en-text="FinOps tasks">FinOps 任务</strong>
+      <div class="flow-node-topics">
+        <span class="flow-topic">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 15.5h15M3 12l4-3 3 2 5-6m0 0h-3m3 0v3"/></svg>
+          <span data-en-text="Cost anomalies">账单异常</span>
+        </span>
+        <span class="flow-topic">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3.5" width="14" height="5" rx="1"/><rect x="3" y="11.5" width="14" height="5" rx="1"/><path d="M6 6h1m-1 8h1m3-8h4m-4 8h4"/></svg>
+          <span data-en-text="ECS optimization">ECS 优化</span>
+        </span>
+        <span class="flow-topic">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5h7l3 3v12H5zm7 0v4h3M8 14v-2m2 2v-4m2 4v-3"/></svg>
+          <span data-en-text="Cost reporting">成本报告</span>
+        </span>
+      </div>
+    </div>
+    <div class="flow-connector flow-to-agent">
+      <svg class="flow-arrow" viewBox="0 0 20 30" aria-hidden="true">
+        <path class="flow-arrow-line" d="M10 3v23m-5-5 5 5 5-5"/>
+        <path class="flow-arrow-pulse" d="m6.5 5 3.5 3.5L13.5 5"/>
+      </svg>
+      <span data-en-text="Natural language">自然语言</span>
+    </div>
+    <div class="flow-node flow-agent" data-flow-stage="agent">
+      <img src="assets/codearts-agent-icon.png" width="42" height="42" alt="">
+      <div>
+        <strong data-en-text="CodeArts Agent">CodeArts 码道</strong>
+        <span data-en-text="Plans the analysis, calls tools, and summarizes findings">规划分析、调用工具、汇总结论</span>
+      </div>
+    </div>
+    <div class="flow-connector flow-to-skills">
+      <svg class="flow-arrow" viewBox="0 0 20 30" aria-hidden="true">
+        <path class="flow-arrow-line" d="M10 3v23m-5-5 5 5 5-5"/>
+        <path class="flow-arrow-pulse" d="m6.5 5 3.5 3.5L13.5 5"/>
+      </svg>
+    </div>
+    <div class="flow-node flow-tool" data-flow-stage="skills">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></svg>
+      <div><strong>Agent Skills</strong><span><code>huawei-cloud-billing-scout</code> · <code>huawei-cloud-ces-ecs-monitoring</code></span></div>
+    </div>
+    <div class="flow-connector flow-to-cli">
+      <svg class="flow-arrow" viewBox="0 0 20 30" aria-hidden="true">
+        <path class="flow-arrow-line" d="M10 3v23m-5-5 5 5 5-5"/>
+        <path class="flow-arrow-pulse" d="m6.5 5 3.5 3.5L13.5 5"/>
+      </svg>
+    </div>
+    <div class="flow-node flow-tool" data-flow-stage="cli">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m6.5 8.5 3.5 3.5-3.5 3.5m6 0H17"/></svg>
+      <div><strong>KooCLI <code>(hcloud)</code></strong><span data-en-text="Runs cloud service queries">调用云服务查询接口</span></div>
+    </div>
+    <div class="flow-connector flow-to-cloud">
+      <svg class="flow-arrow" viewBox="0 0 20 30" aria-hidden="true">
+        <path class="flow-arrow-line" d="M10 3v23m-5-5 5 5 5-5"/>
+        <path class="flow-arrow-pulse" d="m6.5 5 3.5 3.5L13.5 5"/>
+      </svg>
+      <span data-en-text="Read-only queries">只读查询</span>
+    </div>
+    <div class="flow-cloud" data-flow-stage="cloud">
+      <div class="flow-cloud-label">
+        <img src="assets/huawei-cloud-mark.png" width="29" height="29" alt="">
+        <strong data-en-text="Huawei Cloud">华为云</strong>
+      </div>
+      <div class="flow-sources">
+        <div class="flow-source" data-flow-stage="bss">
+          <svg class="flow-arrow flow-branch-arrow" viewBox="0 0 20 24" aria-hidden="true">
+            <path class="flow-arrow-line" d="M10 0v21m-4-4 4 4 4-4"/>
+            <path class="flow-arrow-pulse" d="m7 3 3 3 3-3"/>
+          </svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M5 3h14v18l-3.5-2-3.5 2-3.5-2L5 21zM8 8h8m-8 4h8m-8 4h4"/></svg>
+          <div><strong>BSS</strong><span data-en-text="Bills and resource charges">账单与资源费用</span></div>
+        </div>
+        <div class="flow-source" data-flow-stage="ecs">
+          <svg class="flow-arrow flow-branch-arrow" viewBox="0 0 20 24" aria-hidden="true">
+            <path class="flow-arrow-line" d="M10 0v21m-4-4 4 4 4-4"/>
+            <path class="flow-arrow-pulse" d="m7 3 3 3 3-3"/>
+          </svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="3" y="3.5" width="18" height="7" rx="1.4"/><rect x="3" y="13.5" width="18" height="7" rx="1.4"/><path d="M6.5 7h1m-1 10h1m3-10h7m-7 10h7"/></svg>
+          <div><strong>ECS</strong><span data-en-text="Instances and billing modes">实例与计费方式</span></div>
+        </div>
+        <div class="flow-source" data-flow-stage="cloud-eye">
+          <svg class="flow-arrow flow-branch-arrow" viewBox="0 0 20 24" aria-hidden="true">
+            <path class="flow-arrow-line" d="M10 0v21m-4-4 4 4 4-4"/>
+            <path class="flow-arrow-pulse" d="m7 3 3 3 3-3"/>
+          </svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M3 4v16h18M6 15l4-5 4 3 5-6"/></svg>
+          <div><strong>Cloud Eye</strong><span data-en-text="Utilization metrics">资源利用率指标</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="finops-explain">
+    <section class="finops-intro">
+      <h3 data-en-text="Where Can We Cut Cloud Costs?">云成本怎么降？</h3>
+      <ul class="finops-questions" role="list">
+        <li data-en-text="Which idle resources are still costing us money?">哪些资源闲置却仍在计费？</li>
+        <li data-en-text="Which ECS instances can we downsize?">哪些 ECS 实例可以降配？</li>
+        <li data-en-text="How much could we save each month?">优化后每月能省多少？</li>
+      </ul>
+    </section>
+    <section class="finops-summary">
+      <h3 data-en-text="How the Demo Works">Demo 如何分析</h3>
+      <p data-en-text="CodeArts Agent reads bills, ECS specs, and Cloud Eye metrics to flag anomalies, estimate savings, and generate a report.">CodeArts 码道结合账单、ECS 规格和 Cloud Eye 指标，查费用异常、找节省机会，并生成成本报告。</p>
+      <div class="finops-benefits">
+        <h4 data-en-text="Compared with manual analysis">相比手工分析</h4>
+        <dl>
+          <div>
+            <dt data-en-text="Save time">更快出结论</dt>
+            <dd data-en-text="Get findings without exporting bills or building pivot tables.">一句话出结论，省去导账单、做透视表。</dd>
+          </div>
+          <div>
+            <dt data-en-text="Prioritize fixes">知道先改哪台</dt>
+            <dd data-en-text="See which costly, underused instances to tackle first and what you could save.">先找出高成本、低利用率的实例，再估算每月能省多少。</dd>
+          </div>
+          <div>
+            <dt data-en-text="Repeat reviews">团队可复用</dt>
+            <dd data-en-text="Reuse the prompt to review next month’s bill with the same criteria.">一条提示词，下月按同一口径查账。</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+  </aside>
+</div>
+</div><footer class="slide-footer"><span data-en-text="Huawei Cloud FinOps · CodeArts Agent">华为云 FinOps · CodeArts 码道</span><span>02</span></footer></section>
+<section class="slide kit-slide" data-slide-id="practice" data-title="FinOps 实践" data-title-en="FinOps Practice" data-section="FinOps 实践" data-section-en="FinOps Practice" aria-label="第 3 页：FinOps 实践" data-en-aria-label="Slide 3: FinOps Practice"><header class="slide-header"><img class="brand" src="assets/huawei-logo.png" alt="HUAWEI"><span>HUAWEI CLOUD</span></header><div class="heading"><div class="eyebrow"></div><h2 data-en-text="FinOps Practice">FinOps 实践</h2><p></p></div><div class="kit-body"><div class="finops-practice recipe-scenarios">
+  <div class="practice-nav" role="group" aria-label="FinOps 实践场景" data-en-aria-label="FinOps practice scenarios">
+    <button class="practice-choice" type="button" data-ops-choice="anomaly" aria-controls="scenario-anomaly" aria-pressed="true">
+      <span class="practice-index">01</span>
+      <span><strong data-en-text="Cost anomalies">账单异常</strong><small data-en-text="Spot the biggest increases">找出费用增长最大的服务</small></span>
+    </button>
+    <button class="practice-choice" type="button" data-ops-choice="ecs" aria-controls="scenario-ecs" aria-pressed="false">
+      <span class="practice-index">02</span>
+      <span><strong data-en-text="ECS optimization">ECS 优化</strong><small data-en-text="Prioritize savings across ECS">盘点 ECS，找出优化重点</small></span>
+    </button>
+    <button class="practice-choice" type="button" data-ops-choice="report" aria-controls="scenario-report" aria-pressed="false">
+      <span class="practice-index">03</span>
+      <span><strong data-en-text="Visual cost report">可视化报告</strong><small data-en-text="Create a standalone HTML report">生成独立 HTML 报告</small></span>
+    </button>
+  </div>
+  <div class="practice-details">
+    <article class="practice-panel" id="scenario-anomaly" data-ops-panel="anomaly">
+      <h3 data-en-text="Cost Anomaly Detection">账单突变与异常分析</h3>
+      <p class="practice-description" data-en-text="Compare September and October bills to see which services drove the biggest increases.">对比 9、10 月账单，找出费用增长最多的云服务。</p>
+      <section class="practice-prompt">
+        <div class="prompt-header">
+          <h4 data-en-text="Example prompt">示例提示词</h4>
+          <div class="prompt-actions">
+            <span class="copy-receipt" role="status" hidden data-en-text="Copied. Paste into CodeArts Agent.">已复制，可粘贴到 CodeArts 码道</span>
+            <span class="copy-fallback" role="status" hidden data-en-text="Text selected. Copy it to the clipboard.">提示词已选中，可手动复制</span>
+            <button type="button" class="copy-prompt" data-copy-prompt aria-label="复制提示词" data-en-aria-label="Copy prompt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="8" y="7" width="12" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h2"/></svg><span data-en-text="Copy">复制</span></button>
+          </div>
+        </div>
+        <pre class="prompt-text"><span data-en-text="Use /huawei-cloud-billing-scout to compare finalized September and October 2026 amounts due on an original-cost basis for the configured Huawei Cloud account. Use read-only, service-level totals only. List the three largest increases with both monthly amounts and the difference. If data is incomplete, state the scope of the comparison.">使用 /huawei-cloud-billing-scout，只读比较当前华为云账号 2026 年 9 月和 10 月已出账的原始成本应付金额。查询仅限云服务级汇总，列出费用增长最多的 3 个服务及各自的两月费用和差额。数据不完整时，注明比较范围。</span></pre>
+      </section>
+      <div class="practice-outcome"><strong data-en-text="What you'll see">你会看到</strong><span data-en-text="Three services with the largest increases, their monthly charges, and the differences.">费用增长最大的 3 个服务，以及各自的两月费用与差额。</span></div>
+    </article>
+    <article class="practice-panel" id="scenario-ecs" data-ops-panel="ecs" hidden>
+      <h3 data-en-text="ECS Cost Optimization">ECS 资源成本优化</h3>
+      <p class="practice-description" data-en-text="Review ECS spending and inventory, then assess up to three high-cost instances.">先看 ECS 整体费用和实例状态，再重点分析最多 3 台高成本实例。</p>
+      <section class="practice-prompt">
+        <div class="prompt-header">
+          <h4 data-en-text="Example prompt">示例提示词</h4>
+          <div class="prompt-actions">
+            <span class="copy-receipt" role="status" hidden data-en-text="Copied. Paste into CodeArts Agent.">已复制，可粘贴到 CodeArts 码道</span>
+            <span class="copy-fallback" role="status" hidden data-en-text="Text selected. Copy it to the clipboard.">提示词已选中，可手动复制</span>
+            <button type="button" class="copy-prompt" data-copy-prompt aria-label="复制提示词" data-en-aria-label="Copy prompt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="8" y="7" width="12" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h2"/></svg><span data-en-text="Copy">复制</span></button>
+          </div>
+        </div>
+        <pre class="prompt-text"><span data-en-text="Use /huawei-cloud-billing-scout for billing and /huawei-cloud-ces-ecs-monitoring for metrics. Use read-only queries throughout.
+
+Summarize total and per-instance ECS charges in the latest finalized month (original-cost amounts due). Match them to current instance status and specs. Shortlist up to three existing instances by cost. For those running, query the past seven days of CPU utilization in batches, with hourly averages and peaks.
+
+Summarize the fleet, then prioritize actions such as downsizing, billing changes, or releasing idle resources. Give evidence, supported monthly savings estimates, and data gaps.">用 /huawei-cloud-billing-scout 查账单，用 /huawei-cloud-ces-ecs-monitoring 查监控。全程只读。
+
+汇总当前账号最近已出账月的 ECS 总费用和实例费用（原始成本应付金额），对照当前实例状态和规格。从仍存在的实例中按费用挑出最多 3 台。对其中运行中的实例，批量查询最近 7 天的 CPU 利用率，按小时统计平均值和峰值。
+
+先给整体概览，再列出优先优化项（如降配、调整计费方式或清理闲置资源）及依据。有依据时估算月节省额，注明数据缺口。</span></pre>
+      </section>
+      <div class="practice-outcome"><strong data-en-text="What you'll see">你会看到</strong><span data-en-text="An ECS cost overview, prioritized recommendations with evidence, and savings estimates where supported.">ECS 费用概览、带依据的优化优先清单，以及可估算的月节省额。</span></div>
+    </article>
+    <article class="practice-panel" id="scenario-report" data-ops-panel="report" hidden>
+      <h3 data-en-text="Cloud Cost Executive Report">云成本可视化报告</h3>
+      <p class="practice-description" data-en-text="Bring spending trends, anomalies, and next steps together in a shareable cost report.">将账单趋势、异常和下一步行动放进一份可分享的成本报告。</p>
+      <section class="practice-prompt">
+        <div class="prompt-header">
+          <h4 data-en-text="Example prompt">示例提示词</h4>
+          <div class="prompt-actions">
+            <span class="copy-receipt" role="status" hidden data-en-text="Copied. Paste into CodeArts Agent.">已复制，可粘贴到 CodeArts 码道</span>
+            <span class="copy-fallback" role="status" hidden data-en-text="Text selected. Copy it to the clipboard.">提示词已选中，可手动复制</span>
+            <button type="button" class="copy-prompt" data-copy-prompt aria-label="复制提示词" data-en-aria-label="Copy prompt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="8" y="7" width="12" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h2"/></svg><span data-en-text="Copy">复制</span></button>
+          </div>
+        </div>
+        <pre class="prompt-text"><span data-en-text="Use /huawei-cloud-billing-scout to read the configured Huawei Cloud account&#x27;s October 2026 bill. Use amounts due on an original-cost basis, and show trends from August to October. Reuse verified results with the same scope and basis.
+
+Create a single-file HTML dashboard that works offline. Include spend KPIs, a service cost breakdown, monthly trends, anomalies, top-cost resources, optimization recommendations, and next month&#x27;s actions. Use line, donut, and bar charts plus tables. Flag missing data and open the report in a browser.">使用 /huawei-cloud-billing-scout 技能，只读查询当前已配置华为云账号的 2026 年 10 月账单，统一使用原始成本的应付金额，以 8–10 月数据展示趋势。可复用同口径的已核实结果。
+
+生成可离线打开的单文件 HTML Dashboard，包含消费 KPI、服务费用分布、月度趋势、异常分析、高成本资源排行、优化建议和下月行动计划。用折线图、环形图、柱状图和数据表展示。标明数据缺口，生成后直接在浏览器打开。</span></pre>
+      </section>
+      <div class="practice-outcome"><strong data-en-text="What you'll see">你会看到</strong><span data-en-text="A standalone HTML cost dashboard that opens offline.">一份可离线打开的 HTML 成本 Dashboard。</span></div>
+    </article>
+  </div>
+</div>
+</div><footer class="slide-footer"><span data-en-text="Huawei Cloud FinOps · CodeArts Agent">华为云 FinOps · CodeArts 码道</span><span>03</span></footer></section>
+<section class="slide kit-slide" data-slide-id="recording" data-title="实践效果" data-title-en="Practice Results" data-section="实践效果" data-section-en="Practice Results" aria-label="第 4 页：实践效果" data-en-aria-label="Slide 4: Practice Results"><header class="slide-header"><img class="brand" src="assets/huawei-logo.png" alt="HUAWEI"><span>HUAWEI CLOUD</span></header><div class="heading"><div class="eyebrow"></div><h2 data-en-text="Practice Results">实践效果</h2><p></p></div><div class="kit-body"><div class="results-layout recipe-scenarios">
+  <div class="results-tabs" role="group" aria-label="实践效果场景" data-en-aria-label="Practice result scenarios">
+    <button type="button" data-ops-choice="anomaly" aria-controls="result-anomaly" aria-pressed="true">
+      <strong data-en-text="Cost anomalies">账单异常</strong>
+    </button>
+    <button type="button" data-ops-choice="ecs" aria-controls="result-ecs" aria-pressed="false">
+      <strong data-en-text="ECS optimization">ECS 优化</strong>
+    </button>
+    <button type="button" data-ops-choice="report" aria-controls="result-report" aria-pressed="false">
+      <strong data-en-text="Visual cost report">可视化报告</strong>
+    </button>
+    <p class="results-context" data-en-text="Screenshots show the full analyses. The first two live prompts use a smaller scope.">截图展示完整分析。前两个现场提示词的查询范围更小。</p>
+  </div>
+  <article class="results-panel" id="result-anomaly" data-ops-panel="anomaly">
+    <div class="results-prompt">
+      <strong data-en-text="Prompt">提示词</strong>
+      <div class="results-prompt-text"><span data-en-text="Use /huawei-cloud-billing-scout to compare finalized September and October 2026 amounts due on an original-cost basis for the configured Huawei Cloud account. Use read-only, service-level totals only. List the three largest increases with both monthly amounts and the difference. If data is incomplete, state the scope of the comparison.">使用 /huawei-cloud-billing-scout，只读比较当前华为云账号 2026 年 9 月和 10 月已出账的原始成本应付金额。查询仅限云服务级汇总，列出费用增长最多的 3 个服务及各自的两月费用和差额。数据不完整时，注明比较范围。</span></div>
+    </div>
+    <img class="results-image" src="assets/finops-result-anomaly.png" width="1502" height="1142" alt="账单异常分析结果，包含账单趋势、费用异常、核对证据及数据缺口" data-en-alt="Cost anomaly results showing trends, anomalies, reconciliation evidence, and data gaps">
+  </article>
+  <article class="results-panel" id="result-ecs" data-ops-panel="ecs" hidden>
+    <div class="results-prompt">
+      <strong data-en-text="Prompt">提示词</strong>
+      <div class="results-prompt-text"><span data-en-text="Use /huawei-cloud-billing-scout for billing and /huawei-cloud-ces-ecs-monitoring for metrics. Use read-only queries throughout.
+
+Summarize total and per-instance ECS charges in the latest finalized month (original-cost amounts due). Match them to current instance status and specs. Shortlist up to three existing instances by cost. For those running, query the past seven days of CPU utilization in batches, with hourly averages and peaks.
+
+Summarize the fleet, then prioritize actions such as downsizing, billing changes, or releasing idle resources. Give evidence, supported monthly savings estimates, and data gaps.">用 /huawei-cloud-billing-scout 查账单，用 /huawei-cloud-ces-ecs-monitoring 查监控。全程只读。
+
+汇总当前账号最近已出账月的 ECS 总费用和实例费用（原始成本应付金额），对照当前实例状态和规格。从仍存在的实例中按费用挑出最多 3 台。对其中运行中的实例，批量查询最近 7 天的 CPU 利用率，按小时统计平均值和峰值。
+
+先给整体概览，再列出优先优化项（如降配、调整计费方式或清理闲置资源）及依据。有依据时估算月节省额，注明数据缺口。</span></div>
+    </div>
+    <img class="results-image" src="assets/finops-result-ecs.png" width="2052" height="1248" alt="ECS 成本优化结果，包含实例状态、优化建议及监控数据缺口" data-en-alt="ECS optimization results showing instance status, recommendations, and monitoring gaps">
+  </article>
+  <article class="results-panel" id="result-report" data-ops-panel="report" hidden>
+    <div class="results-prompt">
+      <strong data-en-text="Prompt">提示词</strong>
+      <div class="results-prompt-text"><span data-en-text="Use /huawei-cloud-billing-scout to read the configured Huawei Cloud account&#x27;s October 2026 bill. Use amounts due on an original-cost basis, and show trends from August to October. Reuse verified results with the same scope and basis.
+
+Create a single-file HTML dashboard that works offline. Include spend KPIs, a service cost breakdown, monthly trends, anomalies, top-cost resources, optimization recommendations, and next month&#x27;s actions. Use line, donut, and bar charts plus tables. Flag missing data and open the report in a browser.">使用 /huawei-cloud-billing-scout 技能，只读查询当前已配置华为云账号的 2026 年 10 月账单，统一使用原始成本的应付金额，以 8–10 月数据展示趋势。可复用同口径的已核实结果。
+
+生成可离线打开的单文件 HTML Dashboard，包含消费 KPI、服务费用分布、月度趋势、异常分析、高成本资源排行、优化建议和下月行动计划。用折线图、环形图、柱状图和数据表展示。标明数据缺口，生成后直接在浏览器打开。</span></div>
+    </div>
+    <img class="results-image" src="assets/finops-result-report.png" width="3406" height="2002" alt="生成的华为云 FinOps 报告，展示消费指标、月度趋势和服务费用分布" data-en-alt="Generated Huawei Cloud FinOps dashboard showing spend KPIs, monthly trends, and service cost breakdown">
+  </article>
+</div>
+</div><footer class="slide-footer"><span data-en-text="Huawei Cloud FinOps · CodeArts Agent">华为云 FinOps · CodeArts 码道</span><span>04</span></footer></section></div></main>
+  <nav id="controls" class="controls" aria-label="演示控制">
+    <div class="control-left"><span class="status-dot"></span><span id="section-label">开场</span></div>
+    <div class="control-center"><button id="previous" class="icon-button" aria-label="上一页" title="上一页 · ← / Page Up">‹</button><button id="page-counter" title="打开目录 · G" aria-haspopup="dialog">01 <span>/ 1</span></button><button id="next" class="icon-button" aria-label="下一页" title="下一页 · → / 空格">›</button></div>
+    <div class="control-right"><button id="overview" class="text-button" title="目录 · G"><span class="grid-icon" aria-hidden="true">▦</span>目录</button><span class="control-divider"></span><button id="language-toggle" class="text-button" type="button" aria-label="切换到英文" title="切换到英文">EN</button><span class="control-divider"></span><button id="fullscreen" class="text-button" title="全屏 · F"><span aria-hidden="true">⛶</span><span id="fullscreen-label">全屏</span></button></div>
+    <div class="progress-track"><div id="progress"></div></div>
+  </nav>
+  <div id="announcement" class="sr-only" aria-live="polite"></div>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <dialog id="overview-dialog" aria-labelledby="overview-title"><div class="dialog-header"><div><div class="eyebrow">PRESENTATION INDEX</div><h2 id="overview-title">演示目录</h2></div><button id="close-overview" class="icon-button" aria-label="关闭目录">×</button></div><div class="overview-toolbar"><div class="overview-settings-summary"><span id="overview-mode-label">点击页面直接跳转</span><span class="overview-count"><span>不演示</span> <b id="overview-skipped-count">0</b> / <span id="overview-total-count">1</span></span></div><div class="overview-settings-actions"><button id="overview-manage" class="overview-setting-button" type="button">屏蔽页面</button><button id="overview-restore" class="overview-setting-button" type="button" hidden>恢复全部</button><button id="overview-cancel" class="overview-setting-button" type="button" hidden>取消</button><button id="overview-save" class="overview-setting-button primary" type="button" hidden>保存</button></div></div><p id="overview-settings-error" class="overview-settings-error" role="status" hidden>至少保留一页用于演示</p><div id="overview-grid"></div><div class="dialog-footer"><span>仅当前浏览器生效</span><span>Esc 关闭</span></div></dialog>
+</body></html>
