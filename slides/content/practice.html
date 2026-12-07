@@ -2,11 +2,11 @@
   <div class="practice-nav" role="group" aria-label="FinOps 实践场景" data-en-aria-label="FinOps practice scenarios">
     <button class="practice-choice" type="button" data-ops-choice="anomaly" aria-controls="scenario-anomaly" aria-pressed="true">
       <span class="practice-index">01</span>
-      <span><strong data-en-text="Cost anomalies">账单异常</strong><small data-en-text="Trace spending increases">找出费用增长来源</small></span>
+      <span><strong data-en-text="Cost anomalies">账单异常</strong><small data-en-text="Spot the biggest increases">找出费用增长最大的服务</small></span>
     </button>
     <button class="practice-choice" type="button" data-ops-choice="ecs" aria-controls="scenario-ecs" aria-pressed="false">
       <span class="practice-index">02</span>
-      <span><strong data-en-text="ECS optimization">ECS 优化</strong><small data-en-text="Compare cost and utilization">对照费用和利用率</small></span>
+      <span><strong data-en-text="ECS optimization">ECS 优化</strong><small data-en-text="Prioritize savings across ECS">盘点 ECS，找出优化重点</small></span>
     </button>
     <button class="practice-choice" type="button" data-ops-choice="report" aria-controls="scenario-report" aria-pressed="false">
       <span class="practice-index">03</span>
@@ -16,7 +16,7 @@
   <div class="practice-details">
     <article class="practice-panel" id="scenario-anomaly" data-ops-panel="anomaly">
       <h3 data-en-text="Cost Anomaly Detection">账单突变与异常分析</h3>
-      <p class="practice-description" data-en-text="Compare monthly charges, then drill into the resources behind the biggest increases.">按月比较费用，先找出增长最多的云服务，再下钻到相关资源。</p>
+      <p class="practice-description" data-en-text="Compare September and October bills to see which services drove the biggest increases.">对比 9、10 月账单，找出费用增长最多的云服务。</p>
       <section class="practice-prompt">
         <div class="prompt-header">
           <h4 data-en-text="Example prompt">示例提示词</h4>
@@ -28,11 +28,11 @@
         </div>
         <pre class="prompt-text">{{PROMPT:anomaly}}</pre>
       </section>
-      <div class="practice-outcome"><strong data-en-text="What you'll see">你会看到</strong><span data-en-text="Monthly cost trends, month-over-month changes, and the services and resources behind the increase.">月度费用趋势、环比变化、增长最多的服务与相关资源。</span></div>
+      <div class="practice-outcome"><strong data-en-text="What you'll see">你会看到</strong><span data-en-text="Three services with the largest increases, their monthly charges, and the differences.">费用增长最大的 3 个服务，以及各自的两月费用与差额。</span></div>
     </article>
     <article class="practice-panel" id="scenario-ecs" data-ops-panel="ecs" hidden>
       <h3 data-en-text="ECS Cost Optimization">ECS 资源成本优化</h3>
-      <p class="practice-description" data-en-text="Combine charges, instance specs, and utilization to shortlist instances worth reviewing.">把费用、实例规格和利用率放在一起，筛出值得进一步核查的实例。</p>
+      <p class="practice-description" data-en-text="Review ECS spending and inventory, then assess up to three high-cost instances.">先看 ECS 整体费用和实例状态，再重点分析最多 3 台高成本实例。</p>
       <section class="practice-prompt">
         <div class="prompt-header">
           <h4 data-en-text="Example prompt">示例提示词</h4>
@@ -44,7 +44,7 @@
         </div>
         <pre class="prompt-text">{{PROMPT:ecs}}</pre>
       </section>
-      <div class="practice-outcome"><strong data-en-text="What you'll see">你会看到</strong><span data-en-text="An ECS shortlist with utilization evidence, recommended actions, and supported monthly savings estimates.">ECS 候选清单、利用率依据、建议动作和有依据的预计月节省。</span></div>
+      <div class="practice-outcome"><strong data-en-text="What you'll see">你会看到</strong><span data-en-text="An ECS cost overview, prioritized recommendations with evidence, and savings estimates where supported.">ECS 费用概览、带依据的优化优先清单，以及可估算的月节省额。</span></div>
     </article>
     <article class="practice-panel" id="scenario-report" data-ops-panel="report" hidden>
       <h3 data-en-text="Cloud Cost Executive Report">云成本可视化报告</h3>

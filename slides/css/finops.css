@@ -646,6 +646,13 @@
   color: var(--red);
 }
 
+.kit-body p.results-context {
+  margin: 2px 2px 0;
+  color: #535b66;
+  font-size: 17px;
+  line-height: 1.45;
+}
+
 .results-panel {
   position: relative;
   width: max-content;
@@ -735,7 +742,7 @@
 }
 
 @keyframes finops-prompt-collapse {
-  0%, 70% { max-height: 240px; }
+  0%, 70% { max-height: 288px; }
   86%, 100% { max-height: 48px; }
 }
 
