@@ -202,7 +202,7 @@ with CodeArts Agent">用 CodeArts 码道
     </article>
     <article class="practice-panel" id="scenario-ecs" data-ops-panel="ecs" hidden>
       <h3 data-en-text="ECS Cost Optimization">ECS 资源成本优化</h3>
-      <p class="practice-description" data-en-text="Review ECS costs and instance status to identify where to save.">先盘点 ECS 整体费用和实例状态，再找出值得优先优化的实例。</p>
+      <p class="practice-description" data-en-text="Find which ECS instances to optimize and what to change on each.">找出值得优化的 ECS 实例，明确每台该怎么改。</p>
       <section class="practice-prompt">
         <div class="prompt-header">
           <h4 data-en-text="Example prompt">示例提示词</h4>
@@ -212,17 +212,13 @@ with CodeArts Agent">用 CodeArts 码道
             <button type="button" class="copy-prompt" data-copy-prompt aria-label="复制提示词" data-en-aria-label="Copy prompt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="8" y="7" width="12" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h2"/></svg><span data-en-text="Copy">复制</span></button>
           </div>
         </div>
-        <pre class="prompt-text"><span data-en-text="Help me see how much I spend on ECS and which instances to optimize first. Use /huawei-cloud-billing-scout for the latest finalized month’s total and per-instance charges. Check current instance status and specs, then use /huawei-cloud-ces-ecs-monitoring for CPU usage.
+        <pre class="prompt-text"><span data-en-text="Which ECS instances could cost less, and what should I change on each? Use /huawei-cloud-billing-scout for instance charges and /huawei-cloud-ces-ecs-monitoring for CPU usage. Factor in current specs and status to identify candidates for downsizing, stopping, or switching billing modes.
 
-Summarize total spend, then rank recommendations in a table with instance, status and specs, cost, CPU, action and evidence, and estimated monthly savings. Flag gaps and estimate savings only when supported.
+Rank recommendations in a table with instance, recommended action, evidence, and estimated monthly savings. Estimate savings where supported and flag what still needs checking.">帮我找出当前华为云账号里哪些 ECS 实例有降成本的机会，并告诉我每台该怎么优化。用 /huawei-cloud-billing-scout 查实例账单，用 /huawei-cloud-ces-ecs-monitoring 查 CPU 利用率，结合当前规格和运行状态，判断哪些实例值得考虑降配、停用或调整计费方式。
 
-(Read only. Use original-cost amounts due and review average and peak CPU usage over the past seven days for running candidates.)">帮我看看当前华为云账号的 ECS 花了多少钱，哪些实例值得优先优化。用 /huawei-cloud-billing-scout 查最近已出账月的总费用和各实例费用，对照实例目前的状态和规格，再用 /huawei-cloud-ces-ecs-monitoring 查看候选实例的 CPU 利用率。
-
-先给整体费用，再按优先级列一张表，包含实例、状态与规格、应付金额、CPU 利用率、优化建议及依据、预计月节省额。缺数据就注明，节省额有依据才估算。
-
-（全程只读。费用按原始成本应付金额，查看运行中候选实例过去 7 天的 CPU 平均值和峰值。）</span></pre>
+按优先级用表格列出实例、建议动作、判断依据和预计月节省额。有依据才估算节省额，证据不足时注明还需要确认什么。</span></pre>
       </section>
-      <div class="practice-outcome"><strong data-en-text="What you'll see">你会看到</strong><span data-en-text="An ECS cost overview and a table of prioritized recommendations with evidence and estimated savings.">ECS 费用概览和优化建议表，包含判断依据及可估算的月节省额。</span></div>
+      <div class="practice-outcome"><strong data-en-text="What you'll see">你会看到</strong><span data-en-text="A prioritized table of recommended actions, supporting evidence, and estimated savings where available.">按优先级排列的优化建议表，含具体动作、依据和可估算的月节省额。</span></div>
     </article>
     <article class="practice-panel" id="scenario-report" data-ops-panel="report" hidden>
       <h3 data-en-text="Cloud Cost Executive Report">云成本可视化报告</h3>
@@ -270,15 +266,11 @@ Create a single-file HTML dashboard that works offline. Include spend KPIs, a se
   <article class="results-panel" id="result-ecs" data-ops-panel="ecs" hidden>
     <div class="results-prompt">
       <strong data-en-text="Prompt">提示词</strong>
-      <div class="results-prompt-text"><span data-en-text="Help me see how much I spend on ECS and which instances to optimize first. Use /huawei-cloud-billing-scout for the latest finalized month’s total and per-instance charges. Check current instance status and specs, then use /huawei-cloud-ces-ecs-monitoring for CPU usage.
+      <div class="results-prompt-text"><span data-en-text="Which ECS instances could cost less, and what should I change on each? Use /huawei-cloud-billing-scout for instance charges and /huawei-cloud-ces-ecs-monitoring for CPU usage. Factor in current specs and status to identify candidates for downsizing, stopping, or switching billing modes.
 
-Summarize total spend, then rank recommendations in a table with instance, status and specs, cost, CPU, action and evidence, and estimated monthly savings. Flag gaps and estimate savings only when supported.
+Rank recommendations in a table with instance, recommended action, evidence, and estimated monthly savings. Estimate savings where supported and flag what still needs checking.">帮我找出当前华为云账号里哪些 ECS 实例有降成本的机会，并告诉我每台该怎么优化。用 /huawei-cloud-billing-scout 查实例账单，用 /huawei-cloud-ces-ecs-monitoring 查 CPU 利用率，结合当前规格和运行状态，判断哪些实例值得考虑降配、停用或调整计费方式。
 
-(Read only. Use original-cost amounts due and review average and peak CPU usage over the past seven days for running candidates.)">帮我看看当前华为云账号的 ECS 花了多少钱，哪些实例值得优先优化。用 /huawei-cloud-billing-scout 查最近已出账月的总费用和各实例费用，对照实例目前的状态和规格，再用 /huawei-cloud-ces-ecs-monitoring 查看候选实例的 CPU 利用率。
-
-先给整体费用，再按优先级列一张表，包含实例、状态与规格、应付金额、CPU 利用率、优化建议及依据、预计月节省额。缺数据就注明，节省额有依据才估算。
-
-（全程只读。费用按原始成本应付金额，查看运行中候选实例过去 7 天的 CPU 平均值和峰值。）</span></div>
+按优先级用表格列出实例、建议动作、判断依据和预计月节省额。有依据才估算节省额，证据不足时注明还需要确认什么。</span></div>
     </div>
     <img class="results-image" src="assets/finops-result-ecs.png" width="2052" height="1248" alt="ECS 成本优化结果，包含实例状态、优化建议及监控数据缺口" data-en-alt="ECS optimization results showing instance status, recommendations, and monitoring gaps">
   </article>
