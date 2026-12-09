@@ -1,7 +1,7 @@
 {
   "anomaly": {
-    "zh": "使用 /huawei-cloud-billing-scout，只读比较当前华为云账号 2026 年 9 月和 10 月已出账的原始成本应付金额。查询仅限云服务级汇总，列出费用增长最多的 3 个服务及各自的两月费用和差额。数据不完整时，注明比较范围。",
-    "en": "Use /huawei-cloud-billing-scout to compare finalized September and October 2026 amounts due on an original-cost basis for the configured Huawei Cloud account. Use read-only, service-level totals only. List the three largest increases with both monthly amounts and the difference. If data is incomplete, state the scope of the comparison."
+    "zh": "请用 /huawei-cloud-billing-scout 按云服务对比 2026 年 9 月和 10 月的账单，找出值得关注的费用变化，包括明显的上涨、下降、新增计费或负值归零。最终用表格呈现，列出云服务、9 月费用、10 月费用、差额和异常说明。原因不明确或数据有缺口时，请在表中注明。\n\n（只读查询已出账的原始成本应付金额。国际站账号用 BSSINTL。优先一次查询两个月的服务级月度汇总，每页 100 条，结果截断时再补页。）",
+    "en": "Use /huawei-cloud-billing-scout to compare September and October 2026 bills by service. Identify notable increases, decreases, new charges, or negative amounts returning to zero. Present a table with service, September cost, October cost, change, and explanation. Flag uncertain causes or gaps in the table.\n\n(Read only, using finalized original-cost amounts due. Use BSSINTL for international accounts. Prefer one monthly service-level query for both months, with 100 rows per page. Fetch more only if truncated.)"
   },
   "ecs": {
     "zh": "用 /huawei-cloud-billing-scout 查账单，用 /huawei-cloud-ces-ecs-monitoring 查监控。全程只读。\n\n汇总当前账号最近已出账月的 ECS 总费用和实例费用（原始成本应付金额），对照当前实例状态和规格。从仍存在的实例中按费用挑出最多 3 台。对其中运行中的实例，批量查询最近 7 天的 CPU 利用率，按小时统计平均值和峰值。\n\n先给整体概览，再列出优先优化项（如降配、调整计费方式或清理闲置资源）及依据。有依据时估算月节省额，注明数据缺口。",
