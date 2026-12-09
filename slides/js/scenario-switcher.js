@@ -8,6 +8,7 @@
       panels.forEach(panel => { panel.hidden = panel.dataset.opsPanel !== button.dataset.opsChoice; });
     };
     buttons.forEach(button => button.addEventListener('click', () => select(button)));
-    if(buttons.length) select(buttons[0]);
+    const initial = buttons.find(button => button.getAttribute('aria-pressed') === 'true') ?? buttons[0];
+    if (initial) select(initial);
   });
 })();

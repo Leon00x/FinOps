@@ -1,4 +1,12 @@
 {
+  "quick": {
+    "zh": "用 /huawei-cloud-billing-scout 查 2026 年 10 月的华为云账单，告诉我一共应付多少，用表格呈现数据。",
+    "en": "Use /huawei-cloud-billing-scout to check my Huawei Cloud bill for October 2026 and show the total amount due in a table."
+  },
+  "quick-waf": {
+    "zh": "用 /huawei-cloud-billing-scout 查 2026 年 10 月华为云账单，告诉我 Web 应用防火墙（WAF）一共应付多少。",
+    "en": "Use /huawei-cloud-billing-scout to check my October 2026 Huawei Cloud bill and tell me the total amount due for Web Application Firewall (WAF)."
+  },
   "anomaly": {
     "zh": "请用 /huawei-cloud-billing-scout 按云服务对比 2026 年 9 月和 10 月的账单，找出值得关注的费用变化，包括明显的上涨、下降、新增计费或负值归零。最终用表格呈现，列出云服务、9 月费用、10 月费用、差额和异常说明。原因不明确或数据有缺口时，请在表中注明。\n\n（只读查询已出账的原始成本应付金额。国际站账号用 BSSINTL。优先一次查询两个月的服务级月度汇总，每页 100 条，结果截断时再补页。）",
     "en": "Use /huawei-cloud-billing-scout to compare September and October 2026 bills by service. Identify notable increases, decreases, new charges, or negative amounts returning to zero. Present a table with service, September cost, October cost, change, and explanation. Flag uncertain causes or gaps in the table.\n\n(Read only, using finalized original-cost amounts due. Use BSSINTL for international accounts. Prefer one monthly service-level query for both months, with 100 rows per page. Fetch more only if truncated.)"

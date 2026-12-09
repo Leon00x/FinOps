@@ -141,6 +141,10 @@ with CodeArts Agent">用 CodeArts 码道
 </div><footer class="slide-footer"><span data-en-text="Huawei Cloud FinOps · CodeArts Agent">华为云 FinOps · CodeArts 码道</span><span>02</span></footer></section>
 <section class="slide kit-slide" data-slide-id="practice" data-title="FinOps 实践" data-title-en="FinOps Practice" data-section="FinOps 实践" data-section-en="FinOps Practice" aria-label="第 3 页：FinOps 实践" data-en-aria-label="Slide 3: FinOps Practice"><header class="slide-header"><img class="brand" src="assets/huawei-logo.png" alt="HUAWEI"><span>HUAWEI CLOUD</span></header><div class="heading"><div class="eyebrow"></div><h2 data-en-text="FinOps Practice">FinOps 实践</h2><p></p></div><div class="kit-body"><div class="finops-practice recipe-scenarios">
   <div class="practice-nav" role="group" aria-label="FinOps 实践场景" data-en-aria-label="FinOps practice scenarios">
+    <button class="practice-choice" type="button" data-ops-choice="quick" aria-controls="scenario-quick" aria-pressed="false">
+      <span class="practice-index">00</span>
+      <span><strong>Quick Task</strong><small data-en-text="Check total and WAF charges">查账单总额和 WAF 费用</small></span>
+    </button>
     <button class="practice-choice" type="button" data-ops-choice="anomaly" aria-controls="scenario-anomaly" aria-pressed="true">
       <span class="practice-index">01</span>
       <span><strong data-en-text="Cost anomalies">账单异常</strong><small data-en-text="Spot unusual cost changes">识别费用异常变化</small></span>
@@ -155,6 +159,31 @@ with CodeArts Agent">用 CodeArts 码道
     </button>
   </div>
   <div class="practice-details">
+    <article class="practice-panel" id="scenario-quick" data-ops-panel="quick" hidden>
+      <h3 data-en-text="October Billing Queries">10 月账单快查</h3>
+      <section class="practice-prompt">
+        <div class="prompt-header">
+          <h4 data-en-text="Total amount due">应付总额</h4>
+          <div class="prompt-actions">
+            <span class="copy-receipt" role="status" hidden data-en-text="Copied. Paste into CodeArts Agent.">已复制，可粘贴到 CodeArts 码道</span>
+            <span class="copy-fallback" role="status" hidden data-en-text="Text selected. Copy it to the clipboard.">提示词已选中，可手动复制</span>
+            <button type="button" class="copy-prompt" data-copy-prompt aria-label="复制提示词" data-en-aria-label="Copy prompt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="8" y="7" width="12" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h2"/></svg><span data-en-text="Copy">复制</span></button>
+          </div>
+        </div>
+        <pre class="prompt-text"><span data-en-text="Use /huawei-cloud-billing-scout to check my Huawei Cloud bill for October 2026 and show the total amount due in a table.">用 /huawei-cloud-billing-scout 查 2026 年 10 月的华为云账单，告诉我一共应付多少，用表格呈现数据。</span></pre>
+      </section>
+      <section class="practice-prompt">
+        <div class="prompt-header">
+          <h4 data-en-text="WAF charges">WAF 费用</h4>
+          <div class="prompt-actions">
+            <span class="copy-receipt" role="status" hidden data-en-text="Copied. Paste into CodeArts Agent.">已复制，可粘贴到 CodeArts 码道</span>
+            <span class="copy-fallback" role="status" hidden data-en-text="Text selected. Copy it to the clipboard.">提示词已选中，可手动复制</span>
+            <button type="button" class="copy-prompt" data-copy-prompt aria-label="复制 WAF 提示词" data-en-aria-label="Copy WAF prompt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="7" width="12" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h2"/></svg><span data-en-text="Copy">复制</span></button>
+          </div>
+        </div>
+        <pre class="prompt-text"><span data-en-text="Use /huawei-cloud-billing-scout to check my October 2026 Huawei Cloud bill and tell me the total amount due for Web Application Firewall (WAF).">用 /huawei-cloud-billing-scout 查 2026 年 10 月华为云账单，告诉我 Web 应用防火墙（WAF）一共应付多少。</span></pre>
+      </section>
+    </article>
     <article class="practice-panel" id="scenario-anomaly" data-ops-panel="anomaly">
       <h3 data-en-text="Cost Anomaly Detection">账单突变与异常分析</h3>
       <p class="practice-description" data-en-text="Compare September and October bills to identify and explain unusual cost changes by service.">对比 9、10 月账单，找出并解释云服务费用的异常变化。</p>

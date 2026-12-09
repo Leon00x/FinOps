@@ -515,6 +515,10 @@
   background: #fff;
 }
 
+.practice-prompt + .practice-prompt {
+  margin-top: 14px;
+}
+
 .prompt-header,
 .prompt-actions {
   display: flex;
@@ -752,16 +756,15 @@
 }
 
 @media print {
-  .practice-nav, .prompt-actions { display: none; }
+  .practice-nav, .practice-prompt .prompt-header { display: none; }
   .finops-practice { display: block; }
-  .practice-details { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
+  .practice-details { display: grid; grid-template-columns: minmax(0, .5fr) repeat(3, minmax(0, 1fr)); gap: 13px; }
   .practice-details .practice-panel[hidden] { display: block; }
   .kit-body .practice-panel h3 { font-size: 24px; }
-  .kit-body .practice-description { font-size: 17px; }
+  .kit-body p.practice-description { font-size: 17px; }
   .practice-prompt { padding: 10px; }
-  .practice-prompt h4 { font-size: 17px; }
   .practice-prompt .prompt-text { font-size: 15px; line-height: 1.34; }
-  .practice-outcome { margin-top: 10px; padding: 7px 10px; font-size: 16px; }
+  .practice-outcome { display: block; margin-top: 10px; padding: 7px 10px; font-size: 16px; }
   .practice-outcome strong { font-size: 15px; }
   #deck > .slide.active .results-panel.is-playing :is(.results-prompt, .results-prompt-text, .results-image) {
     animation: none;
